@@ -12,20 +12,6 @@ local function toggle_stage_node()
   end
 end
 
-local function centered_float()
-  local width = math.floor(vim.o.columns * 0.5)
-  local height = math.floor(vim.o.lines * 0.8)
-
-  return {
-    relative = 'editor',
-    border = 'rounded',
-    width = width,
-    height = height,
-    row = math.floor((vim.o.lines - height) / 2),
-    col = math.floor((vim.o.columns - width) / 2),
-  }
-end
-
 local function on_will_rename(data)
   local params = {
     files = { { oldUri = vim.uri_from_fname(data.old_name), newUri = vim.uri_from_fname(data.new_name) } },
@@ -53,12 +39,8 @@ function M.setup()
   nvim_tree.setup {
     filters = { custom = { '^.git$' } },
 
-    view = {
-      float = {
-        enable = true,
-        open_win_config = centered_float,
-      },
-    },
+    view = { width = { max = '40%' } },
+    renderer = { full_name = true },
 
     actions = {
       open_file = {
