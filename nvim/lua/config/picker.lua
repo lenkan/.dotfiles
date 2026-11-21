@@ -30,6 +30,9 @@ function M.setup()
       },
     },
   }
+
+  -- Lists that Neovim and plugins ask you to choose from, such as code actions (gra), open in fzf-lua
+  fzf.register_ui_select()
 end
 
 return M
