@@ -51,6 +51,7 @@ vim.keymap.set('n', '\\', '<Cmd>NvimTreeFindFileToggle<CR>', { desc = 'Toggle fi
 
 -- [[ Problems ]]
 
+vim.keymap.set('n', '<leader>pp', vim.diagnostic.open_float, { desc = 'Show problem under cursor' })
 vim.keymap.set('n', '<leader>pl', fzf.diagnostics_document, { desc = 'List problems in file' })
 vim.keymap.set('n', '<leader>pL', fzf.diagnostics_workspace, { desc = 'List all problems' })
 vim.keymap.set('n', '<leader>py', diagnostics.copy_problem_message, { desc = 'Copy problem message' })
