@@ -5,6 +5,7 @@ root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
 files=(
 	"$root"/.bash_aliases
+	"$root"/.bash_kube
 	"$root"/.bash_profile
 	"$root"/.bash_prompt
 	"$root"/.bashrc

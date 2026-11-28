@@ -1,0 +1,173 @@
+# shellcheck shell=bash
+#
+# Per-shell kubectl context and namespace, the way kubie and kubeswitch do it.
+#
+# The store is ~/.kube/config plus ~/.kube/configs/*.y{a,}ml (or $KUBECONFIG
+# if it was set when the shell started). gcloud and aws keep writing clusters
+# and credentials there. kctx writes a small file holding only this shell's
+# current-context and namespace, and sets KUBECONFIG=<that file>:<store>.
+# kubectl merges the list and the first file wins, so each shell has its own
+# context and namespace while credentials still come from, and refresh into,
+# the store.
+#
+#   kctx [name]   pick this shell's context (fzf without a name)
+#   kns [name]    pick this shell's namespace (fzf without a name)
+#   koff          drop this shell's context and fall back to the global one
+#
+# Use these, not `kubectl config use-context`: the prompt reads the env vars
+# kctx sets, so it can't see changes made behind its back.
+
+# KUBECONFIG the user set themselves, if any. Child shells inherit it.
+if [ -z "${_KUBE_CTX:-}" ] && [ -n "${KUBECONFIG:-}" ]; then
+	export _KUBE_BASE="$KUBECONFIG"
+fi
+
+# The store as a KUBECONFIG list
+_kube_store() {
+	if [ -n "${_KUBE_BASE:-}" ]; then
+		printf '%s' "$_KUBE_BASE"
+		return
+	fi
+	local f out=
+	for f in "$HOME/.kube/config" "$HOME"/.kube/configs/*.yaml "$HOME"/.kube/configs/*.yml; do
+		[ -f "$f" ] && out="${out:+$out:}$f"
+	done
+	printf '%s' "$out"
+}
+
+# This shell's file. Not exported, so a child shell never deletes or edits it.
+_KUBE_SESSION=
+
+_kube_cleanup() {
+	[ -n "$_KUBE_SESSION" ] && rm -f "$_KUBE_SESSION"
+	_KUBE_SESSION=
+	unset _KUBE_CTX _KUBE_NS _KUBE_CLUSTER _KUBE_USER
+}
+
+# YAML double-quoted string
+_kube_q() {
+	local s="${1//\\/\\\\}"
+	printf '"%s"' "${s//\"/\\\"}"
+}
+
+# _kube_use <context> <cluster> <user> [namespace]
+# Write this shell's file and point KUBECONFIG at it. The context, cluster and
+# user are exported so child shells can make their own copy without kubectl.
+_kube_use() {
+	if [ -z "$_KUBE_SESSION" ]; then
+		local dir="${XDG_RUNTIME_DIR:-${TMPDIR:-/tmp}}"
+		_KUBE_SESSION="$(mktemp "${dir%/}/kubeconfig.XXXXXX")" || return
+		trap _kube_cleanup EXIT
+	fi
+	{
+		echo "apiVersion: v1"
+		echo "kind: Config"
+		echo "current-context: $(_kube_q "$1")"
+		echo "contexts:"
+		echo "- name: $(_kube_q "$1")"
+		echo "  context:"
+		echo "    cluster: $(_kube_q "$2")"
+		echo "    user: $(_kube_q "$3")"
+		if [ -n "${4:-}" ]; then
+			echo "    namespace: $(_kube_q "$4")"
+		fi
+	} >"$_KUBE_SESSION" || return
+	KUBECONFIG="$_KUBE_SESSION:$(_kube_store)"
+	export KUBECONFIG _KUBE_CTX="$1" _KUBE_CLUSTER="$2" _KUBE_USER="$3" _KUBE_NS="${4:-}"
+}
+
+kctx() {
+	local store ctx info cluster user ns
+	store="$(_kube_store)"
+	if [ -z "$store" ]; then
+		echo "kctx: no kubeconfig in ~/.kube" >&2
+		return 1
+	fi
+
+	ctx="${1:-}"
+	if [ -z "$ctx" ]; then
+		ctx="$(KUBECONFIG="$store" kubectl config get-contexts -o name |
+			fzf --height 40% --reverse --prompt 'context> ')" || return
+	fi
+
+	info="$(KUBECONFIG="$store" kubectl config view --minify --context "$ctx" \
+		-o jsonpath='{.contexts[0].context.cluster}{"\n"}{.contexts[0].context.user}{"\n"}{.contexts[0].context.namespace}')" || return
+	{
+		IFS= read -r cluster
+		IFS= read -r user
+		IFS= read -r ns
+	} <<<"$info"
+	if [ -z "$cluster" ]; then
+		echo "kctx: context $ctx has no cluster" >&2
+		return 1
+	fi
+	_kube_use "$ctx" "$cluster" "$user" "$ns"
+}
+
+kns() {
+	if [ -z "$_KUBE_SESSION" ]; then
+		echo "kns: this shell uses the global context, run kctx first" >&2
+		return 1
+	fi
+
+	local ns="${1:-}"
+	if [ -z "$ns" ]; then
+		ns="$(kubectl get namespaces -o jsonpath='{range .items[*]}{.metadata.name}{"\n"}{end}' |
+			fzf --height 40% --reverse --prompt 'namespace> ')" || return
+	fi
+	_kube_use "$_KUBE_CTX" "$_KUBE_CLUSTER" "$_KUBE_USER" "$ns"
+}
+
+koff() {
+	_kube_cleanup
+	if [ -n "${_KUBE_BASE:-}" ]; then
+		export KUBECONFIG="$_KUBE_BASE"
+	else
+		unset KUBECONFIG
+	fi
+}
+
+# gcloud and aws write credentials to the first file in KUBECONFIG, which in a
+# kctx shell is the temporary file. Point them at the store instead.
+_kube_store_cmd() {
+	if [ -n "$_KUBE_SESSION" ]; then
+		KUBECONFIG="$(_kube_store)" command "$@"
+	else
+		command "$@"
+	fi
+}
+gcloud() { _kube_store_cmd gcloud "$@"; }
+aws() { _kube_store_cmd aws "$@"; }
+
+# Completion. EKS context names contain colons, which bash splits words on;
+# bash-completion's helpers undo that when they're loaded.
+_kube_complete() {
+	local cur="${COMP_WORDS[COMP_CWORD]}"
+	[ "$COMP_CWORD" -eq 1 ] || return
+	if declare -F _get_comp_words_by_ref >/dev/null; then
+		_get_comp_words_by_ref -n : cur
+	fi
+	mapfile -t COMPREPLY < <(compgen -W "$1" -- "$cur")
+	if declare -F __ltrim_colon_completions >/dev/null; then
+		__ltrim_colon_completions "$cur"
+	fi
+}
+
+_kctx_complete() {
+	_kube_complete "$(KUBECONFIG="$(_kube_store)" kubectl config get-contexts -o name 2>/dev/null)"
+}
+
+_kns_complete() {
+	[ -n "$_KUBE_SESSION" ] || return
+	_kube_complete "$(kubectl get namespaces -o jsonpath='{.items[*].metadata.name}' 2>/dev/null)"
+}
+
+complete -F _kctx_complete kctx
+complete -F _kns_complete kns
+
+# A child shell (nested bash, a tmux pane) inherits the parent's context. Give
+# it its own file, so it keeps working after the parent exits and its kns
+# doesn't change the parent.
+if [ -n "${_KUBE_CTX:-}" ] && [ -n "${_KUBE_CLUSTER:-}" ]; then
+	_kube_use "$_KUBE_CTX" "$_KUBE_CLUSTER" "${_KUBE_USER:-}" "${_KUBE_NS:-}"
+fi

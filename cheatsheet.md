@@ -28,6 +28,13 @@ fc -l             recent commands, numbered
 git add -p          add hunk by hunk (y / n)
 gd                  every changed file as a diff in nvim (git difftool -d)
 
+## Kubernetes (this shell only)
+
+kctx              pick a context with fzf (kctx <name>, Tab completes)
+kns               pick a namespace with fzf (kns <name>)
+koff              back to the global context, shown as ⎈ ctx (global) in red
+k                 kubectl, with completion
+
 ## Search and replace
 
 fastmod 'old' 'new'                               y / n / A (all the rest), then Enter

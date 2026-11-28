@@ -54,6 +54,10 @@ if [ -f "$HOME/.bash_aliases" ]; then
 	. "$HOME/.bash_aliases"
 fi
 
+if [ -f "$HOME/.bash_kube" ]; then
+	. "$HOME/.bash_kube"
+fi
+
 if [ -f "$HOME/.bash_prompt" ]; then
 	. "$HOME/.bash_prompt"
 fi
@@ -123,6 +127,8 @@ _cached_eval npm completion
 _cached_eval node --completion-bash
 _cached_eval uv generate-shell-completion bash
 _cached_eval fzf --bash
+# Also completes the k alias, through _complete_alias below
+_cached_eval kubectl completion bash
 
 # Keep last: the first prompt is red if .bashrc ends on a failed command
 complete -F _complete_alias "${!BASH_ALIASES[@]}"
