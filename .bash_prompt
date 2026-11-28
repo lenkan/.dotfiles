@@ -72,14 +72,17 @@ function prompt_command() {
 		aws_prompt=" $BLUE$AWS_PROFILE@aws$NOCOLOR"
 	fi
 
-	# kubectl context and kubens namespace
+	# kubectl context: this shell's from kctx, or a warning when on the global one.
+	# Read from env vars and the file, not kubectl, which is slow to start
 	local kube_prompt=
-	# kubectl is slow to start; skip it on machines without a kubeconfig
-	if { [ -n "${KUBECONFIG:-}" ] || [ -f ~/.kube/config ]; } && command -v kubectl >/dev/null 2>&1; then
-		local kube_info
-		kube_info="$(kubectl config view --minify -o jsonpath='{.current-context}{"|"}{..namespace}' 2>/dev/null)"
-		local kube_ctx="${kube_info%%|*}" kube_ns="${kube_info##*|}"
-		[ -n "$kube_ctx" ] && kube_prompt=" $CYAN⎈ $kube_ctx:${kube_ns:-default}$NOCOLOR"
+	if [ -n "${_KUBE_CTX:-}" ]; then
+		kube_prompt=" $CYAN⎈ $_KUBE_CTX:${_KUBE_NS:-default}$NOCOLOR"
+	elif [ -f ~/.kube/config ]; then
+		local kube_ctx
+		kube_ctx="$(sed -n 's/^current-context:[[:space:]]*//p' ~/.kube/config 2>/dev/null)"
+		kube_ctx="${kube_ctx%\"}"
+		kube_ctx="${kube_ctx#\"}"
+		[ -n "$kube_ctx" ] && kube_prompt=" $RED⎈ global:$kube_ctx$NOCOLOR"
 	fi
 
 	local user_prompt="$user_color$USER$NOCOLOR"

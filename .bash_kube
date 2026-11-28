@@ -1,0 +1,96 @@
+# shellcheck shell=bash
+#
+# Per-shell kubectl context.
+#
+# ~/.kube/config and ~/.kube/configs/*.yaml are the store: where gcloud/aws/etc.
+# write credentials. `kctx` copies one context out of the store into a file only
+# this shell uses, so switching context or namespace never leaks into other
+# shells, and nothing touches the store's current-context.
+#
+#   kctx [name]   pick a context for this shell (fzf without an argument)
+#   kns [name]    set this shell's namespace (fzf without an argument)
+#   koff          drop this shell's context
+
+# The store as a KUBECONFIG list
+_kube_store() {
+	local f out=
+	for f in "$HOME/.kube/config" "$HOME"/.kube/configs/*.yaml "$HOME"/.kube/configs/*.yml; do
+		[ -f "$f" ] && out="${out:+$out:}$f"
+	done
+	printf '%s' "$out"
+}
+
+# Not exported: a child shell inherits KUBECONFIG and the prompt vars, but
+# must not delete or edit our file
+_KUBE_SESSION=
+
+_kube_cleanup() {
+	[ -n "$_KUBE_SESSION" ] && rm -f "$_KUBE_SESSION"
+	_KUBE_SESSION=
+	unset _KUBE_CTX _KUBE_NS
+}
+
+kctx() {
+	local store ctx file
+	store="$(_kube_store)"
+	if [ -z "$store" ]; then
+		echo "kctx: no kubeconfig in ~/.kube" >&2
+		return 1
+	fi
+
+	ctx="${1:-}"
+	if [ -z "$ctx" ]; then
+		ctx="$(KUBECONFIG="$store" kubectl config get-contexts -o name |
+			fzf --height 40% --reverse --prompt 'context> ')" || return
+	fi
+
+	# mktemp creates the file 0600; it holds credentials
+	file="$(mktemp "${XDG_RUNTIME_DIR:-${TMPDIR:-/tmp}}/kubeconfig.XXXXXX")" || return
+	if ! KUBECONFIG="$store" kubectl config view --minify --flatten --context "$ctx" >"$file" ||
+		! KUBECONFIG="$file" kubectl config use-context "$ctx" >/dev/null; then
+		rm -f "$file"
+		return 1
+	fi
+
+	_kube_cleanup
+	_KUBE_SESSION="$file"
+	export KUBECONFIG="$file" _KUBE_CTX="$ctx"
+	_KUBE_NS="$(kubectl config view --minify -o jsonpath='{..namespace}')"
+	export _KUBE_NS
+	trap _kube_cleanup EXIT
+}
+
+kns() {
+	if [ -z "$_KUBE_SESSION" ] || [ "${KUBECONFIG:-}" != "$_KUBE_SESSION" ]; then
+		echo "kns: no context in this shell, run kctx first" >&2
+		return 1
+	fi
+
+	local ns="${1:-}"
+	if [ -z "$ns" ]; then
+		ns="$(kubectl get namespaces -o jsonpath='{range .items[*]}{.metadata.name}{"\n"}{end}' |
+			fzf --height 40% --reverse --prompt 'namespace> ')" || return
+	fi
+	kubectl config set-context --current --namespace "$ns" >/dev/null || return
+	export _KUBE_NS="$ns"
+}
+
+koff() {
+	_kube_cleanup
+	unset KUBECONFIG
+}
+
+_kctx_complete() {
+	local store
+	store="$(_kube_store)"
+	[ -n "$store" ] || return
+	mapfile -t COMPREPLY < <(compgen -W "$(KUBECONFIG="$store" kubectl config get-contexts -o name 2>/dev/null)" -- "${COMP_WORDS[COMP_CWORD]}")
+}
+
+_kns_complete() {
+	[ -n "$_KUBE_SESSION" ] || return
+	mapfile -t COMPREPLY < <(compgen -W "$(kubectl get namespaces -o jsonpath='{range .items[*]}{.metadata.name}{" "}{end}' 2>/dev/null)" -- "${COMP_WORDS[COMP_CWORD]}")
+}
+
+complete -F _kctx_complete kctx
+complete -F _kns_complete kns
