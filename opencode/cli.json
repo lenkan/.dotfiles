@@ -5,8 +5,10 @@
     "mode": "system"
   },
   "keybinds": {
-    "session.line.up": "ctrl+k",
-    "session.line.down": "ctrl+j,linefeed",
+    "session.half.page.up": "ctrl+k",
+    "session.half.page.down": "ctrl+j,linefeed",
+    "session.first": "home,alt+home",
+    "session.last": "ctrl+g",
     "input.newline": "shift+return",
     "input.delete.to.line.end": "none"
   }
