@@ -14,6 +14,16 @@ p P               paste what you deleted (not the clipboard)
 
 Ctrl+X Ctrl+E     edit the command line in nvim, :cq to cancel
 
+## Text inputs (bash, fzf, nvim picker, macOS fields)
+
+Ctrl+A  Ctrl+E    start / end of line
+Ctrl+B  Ctrl+F    back / forward one character
+Alt+Left/Right    back / forward one word (not bash in Ghostty on macOS)
+Ctrl+W            delete word before cursor (not macOS)
+Ctrl+U            delete to start of line (not macOS)
+Ctrl+K            delete to end of line (not fzf: moves up)
+Ctrl+Y            paste what Ctrl+W/U/K deleted (macOS: only Ctrl+K)
+
 ## History
 
 hr                load other panes' history (for Ctrl+R)
