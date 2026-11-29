@@ -14,14 +14,14 @@ function M.setup()
     keymap = {
       builtin = {
         true,
-        ['<C-f>'] = 'preview-half-page-down',
-        ['<C-b>'] = 'preview-half-page-up',
         ['<C-o>'] = 'toggle-preview',
       },
+      -- Ctrl+F / Ctrl+B move the cursor, as in fzf in bash. fzf-lua's default makes them scroll the list.
+      -- The preview scrolls with fzf-lua's default Shift+Down / Shift+Up.
       fzf = {
         true,
-        ['ctrl-f'] = 'preview-half-page-down',
-        ['ctrl-b'] = 'preview-half-page-up',
+        ['ctrl-f'] = 'forward-char',
+        ['ctrl-b'] = 'backward-char',
         ['ctrl-o'] = 'toggle-preview',
       },
     },
