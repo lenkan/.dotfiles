@@ -5,10 +5,14 @@
     "mode": "system"
   },
   "keybinds": {
+    "command.palette.show": "<leader>p",
+    "session.message.previous": "ctrl+p",
+    "session.message.next": "ctrl+n",
     "session.half.page.up": "ctrl+k",
     "session.half.page.down": "ctrl+j,linefeed",
     "session.first": "home,alt+home",
     "session.last": "ctrl+g",
+    "session.background": "<leader>z",
     "input.newline": "shift+return",
     "input.delete.to.line.end": "none"
   }
