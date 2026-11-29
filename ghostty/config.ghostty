@@ -3,5 +3,9 @@ font-family = Source Code Pro
 font-style = Medium
 font-size = 10
 
+# Left Option is Alt, as on Linux. Right Option keeps typing @ [ | like AltGr: macos/hidutil/keymap.json
+# swaps the right Command and Option keys, so right Option sits where AltGr is.
+macos-option-as-alt = left
+
 # Installs Ghostty's terminfo on hosts you SSH into, falling back to xterm-256color
 shell-integration-features = ssh-terminfo,ssh-env
