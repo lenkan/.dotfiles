@@ -117,6 +117,10 @@ fi
 if command -v aws_completer >/dev/null; then
 	complete -C aws_completer aws
 fi
+# Go ships no bash completion. Install: GOBIN=~/.local/bin go install github.com/posener/complete/v2/gocomplete@latest
+if command -v gocomplete >/dev/null; then
+	complete -C gocomplete go
+fi
 _cached_eval deno completions bash
 _cached_eval pnpm completion bash
 _cached_eval npm completion
