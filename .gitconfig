@@ -26,6 +26,14 @@
 # `git difftool -d` shows every changed file in nvim
 [difftool "nvim_difftool"]
 	cmd = nvim -c \"packadd nvim.difftool\" -c \"DiffTool $LOCAL $REMOTE\"
+[push]
+	autoSetupRemote = true
+[branch]
+	sort = -committerdate
+[merge]
+	conflictStyle = zdiff3
+[rerere]
+	enabled = true
 [gpg]
 	format = ssh
 [commit]
