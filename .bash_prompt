@@ -96,7 +96,8 @@ function prompt_command() {
 	# Text (commands) inside \[...\] does not impact line length calculation which fixes stange bug when looking through the history
 	# $? is a status of last command, should be processed every time prompt prints
 	second_line="\`if [ \$? = 0 ]; then echo \[\$CYAN\]; else echo \[\$RED\]; fi\`\\$\[\$NOCOLOR\] "
-	PS1="\n$first_line\n$second_line"
+	# OSC 133;A marks the prompt, for previous-prompt and next-prompt in tmux
+	PS1="\n\[\e]133;A\e\\\\\]$first_line\n$second_line"
 
 	# Multiline command
 	PS2="\[$CYAN\]$prompt_symbol\[$NOCOLOR\] "
