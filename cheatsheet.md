@@ -1,6 +1,6 @@
 # Cheat sheet (q to close)
 
-Open: prefix h in tmux, or `cheat`.
+Open: prefix h in tmux, or `cheat`. Keyboard layout: prefix k, or `keyboard`.
 
 ## Bash
 
@@ -80,23 +80,3 @@ lsp lua           both words, any order
 ^text  text$      at the start / at the end (.lua$)
 !text             exclude
 a | b             either
-
-## US keyboard layout (Swedish-shaped keyboard)
-
-Top of a key: with Shift. Bottom left: plain. Bottom right: AltGr (Linux, us+altgr-intl).
-
-┌───┬───┬───┬───┬───┬───┬───┬───┬───┬───┬───┬───┬───┬───────┐
-│~  │!  │@  │#  │$  │%  │^  │&  │*  │(  │)  │_  │+  │Bksp   │
-│`  │1  │2  │3  │4  │5  │6  │7  │8  │9  │0  │-  │=  │       │
-├───┴─┬─┴─┬─┴─┬─┴─┬─┴─┬─┴─┬─┴─┬─┴─┬─┴─┬─┴─┬─┴─┬─┴─┬─┴─┬─────┤
-│Tab  │Q  │W  │E  │R  │T  │Y  │U  │I  │O  │P  │{  │}  │Enter│
-│     │q ä│w å│e  │r  │t  │y  │u  │i  │o  │p ö│[  │]  │     │
-├─────┴┬──┴┬──┴┬──┴┬──┴┬──┴┬──┴┬──┴┬──┴┬──┴┬──┴┬──┴┬──┴┬────┤
-│Caps  │A  │S  │D  │F  │G  │H  │J  │K  │L  │:  │"  │|  │    │
-│      │a  │s  │d  │f  │g  │h  │j  │k  │l  │;  │'  │\  │    │
-├────┬─┴─┬─┴─┬─┴─┬─┴─┬─┴─┬─┴─┬─┴─┬─┴─┬─┴─┬─┴─┬─┴─┬─┴───┴────┤
-│Shft│|  │Z  │X  │C  │V  │B  │N  │M  │<  │>  │?  │Shift     │
-│    │\  │z  │x  │c  │v  │b  │n  │m  │,  │.  │/  │          │
-└────┴───┴───┴───┴───┴───┴───┴───┴───┴───┴───┴───┴──────────┘
-
-On macOS (U.S. layout), right Option: a = å, u then a = ä, u then o = ö
