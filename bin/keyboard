@@ -1,5 +1,0 @@
-#!/bin/bash
-set -euo pipefail
-
-cat "$HOME/.dotfiles/keyboard.md"
-read -rsn1

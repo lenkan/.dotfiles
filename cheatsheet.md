@@ -1,6 +1,6 @@
 # Cheat sheet (q to close)
 
-Open: prefix h in tmux, or `cheat`. Keyboard layout: prefix k, or `keyboard`.
+Open: prefix h in tmux, or `cheat`.
 
 ## Bash
 
@@ -80,3 +80,9 @@ lsp lua           both words, any order
 ^text  text$      at the start / at the end (.lua$)
 !text             exclude
 a | b             either
+
+## Keyboard (Swedish, no dead keys)
+
+~  ^  `           AltGr+¨, Shift+¨, Shift+´ (no Space after)
+é ü è ñ           Linux: Right Ctrl, then ´ e / ¨ u / ` e / ~ n
+                  macOS: hold the letter and pick
