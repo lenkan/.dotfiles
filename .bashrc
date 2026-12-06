@@ -16,7 +16,7 @@ HISTSIZE=100000
 HISTFILESIZE=100000
 # lithist needs timestamps in HISTFILE, or multi-line entries split when it's read
 HISTTIMEFORMAT="%F %T "
-PROMPT_COMMAND="history -a"
+PROMPT_COMMAND="${PROMPT_COMMAND:+$PROMPT_COMMAND; }history -a"
 shopt -s histappend
 shopt -s lithist
 shopt -s checkwinsize
