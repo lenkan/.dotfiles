@@ -33,6 +33,11 @@
       "src": "https://github.com/mason-org/mason.nvim",
       "version": ">=0.0.0"
     },
+    "mini.clue": {
+      "rev": "62e9e38c3dc4b7d429f1b6e28d96f96cdff71132",
+      "src": "https://github.com/nvim-mini/mini.clue",
+      "version": ">=0.0.0"
+    },
     "mini.statusline": {
       "rev": "d7133a9a244a8d93ccee42ff37fb9499af5956fb",
       "src": "https://github.com/nvim-mini/mini.statusline",
@@ -72,11 +77,6 @@
     "vscode.nvim": {
       "rev": "6439ed89d0e10193f07e92268a321d7c6f6e93ee",
       "src": "https://github.com/Mofiqul/vscode.nvim"
-    },
-    "which-key.nvim": {
-      "rev": "fcbf4eea17cb299c02557d576f0d568878e354a4",
-      "src": "https://github.com/folke/which-key.nvim",
-      "version": ">=0.0.0"
     }
   }
 }

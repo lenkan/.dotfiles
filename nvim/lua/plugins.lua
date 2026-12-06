@@ -10,7 +10,7 @@ vim.pack.add {
     version = vim.version.range '*',
   },
   {
-    src = 'https://github.com/folke/which-key.nvim',
+    src = 'https://github.com/nvim-mini/mini.clue',
     version = vim.version.range '*',
   },
   {

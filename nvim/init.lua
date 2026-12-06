@@ -45,7 +45,7 @@ local lsp = require 'config.lsp'
 local picker = require 'config.picker'
 local treesitter = require 'config.treesitter'
 local guess_indent = require 'guess-indent'
-local which_key = require 'which-key'
+local clue = require 'mini.clue'
 local statusline = require 'mini.statusline'
 
 vim.api.nvim_create_user_command('CloseOtherBuffers', '%bd | e# | bd# | normal! `"', {
@@ -56,12 +56,33 @@ vim.cmd.colorscheme 'vscode'
 
 guess_indent.setup {}
 
-which_key.setup {
-  spec = {
-    { '<leader>f', group = 'Find' },
-    { '<leader>h', group = 'Git' },
-    { '<leader>p', group = 'Problems' },
+-- Replaces which-key, which drops counts in visual mode: https://github.com/folke/which-key.nvim/issues/824
+clue.setup {
+  triggers = {
+    { mode = { 'n', 'x' }, keys = '<Leader>' },
+    { mode = { 'n', 'x' }, keys = 'g' },
+    { mode = { 'n', 'x' }, keys = 'z' },
+    { mode = { 'n', 'x' }, keys = '[' },
+    { mode = { 'n', 'x' }, keys = ']' },
+    { mode = { 'n', 'x' }, keys = '"' },
+    { mode = { 'n', 'x' }, keys = "'" },
+    { mode = { 'n', 'x' }, keys = '`' },
+    { mode = 'n', keys = '<C-w>' },
+    { mode = { 'i', 'c' }, keys = '<C-r>' },
+    { mode = 'i', keys = '<C-x>' },
   },
+  clues = {
+    { mode = 'n', keys = '<Leader>f', desc = '+Find' },
+    { mode = 'n', keys = '<Leader>h', desc = '+Git' },
+    { mode = 'n', keys = '<Leader>p', desc = '+Problems' },
+    clue.gen_clues.builtin_completion(),
+    clue.gen_clues.g(),
+    clue.gen_clues.marks(),
+    clue.gen_clues.registers { show_contents = true },
+    clue.gen_clues.windows(),
+    clue.gen_clues.z(),
+  },
+  window = { delay = 300 },
 }
 
 statusline.setup {}
