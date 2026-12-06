@@ -26,26 +26,3 @@ alias pp='pnpm run'
 alias k='kubectl'
 alias kk='kubectl'
 alias hr='history -c; history -r; echo "History reloaded"'
-
-# Dotenv
-dotenv() {
-	file=${1:-.env}
-	if [ ! -f "$file" ]; then
-		echo "File $file not found"
-		return 1
-	fi
-
-	# shellcheck disable=SC2046
-	export $(grep -v '^#' "$file" | xargs)
-}
-
-unset_dotenv() {
-	file=${1:-.env}
-	if [ ! -f "$file" ]; then
-		echo "File $file not found"
-		return 1
-	fi
-
-	# shellcheck disable=SC2046
-	unset $(grep -v '^#' "$file" | sed -E 's/(.*)=.*/\1/' | xargs)
-}

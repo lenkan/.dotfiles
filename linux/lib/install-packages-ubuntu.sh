@@ -23,6 +23,7 @@ sudo apt-get update
 sudo apt-get install -y \
 	bat \
 	bubblewrap \
+	direnv \
 	fzf \
 	gh \
 	git-delta \

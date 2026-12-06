@@ -11,6 +11,7 @@ sudo dnf install -y \
 	ca-certificates \
 	curl \
 	diffutils \
+	direnv \
 	findutils \
 	fzf \
 	gh \

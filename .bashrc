@@ -128,5 +128,9 @@ _cached_eval node --completion-bash
 _cached_eval uv generate-shell-completion bash
 _cached_eval fzf --bash
 
+if command -v direnv >/dev/null; then
+	eval "$(direnv hook bash)"
+fi
+
 # Keep last: the first prompt is red if .bashrc ends on a failed command
 complete -F _complete_alias "${!BASH_ALIASES[@]}"
