@@ -15,14 +15,19 @@ function M.setup()
       builtin = {
         true,
         ['<C-o>'] = 'toggle-preview',
+        ['<M-j>'] = 'preview-half-page-down',
+        ['<M-k>'] = 'preview-half-page-up',
       },
       -- Ctrl+F / Ctrl+B move the cursor, as in fzf in bash. fzf-lua's default makes them scroll the list.
-      -- The preview scrolls with fzf-lua's default Shift+Down / Shift+Up.
+      -- The preview scrolls half a page with Alt+J / Alt+K, next to Ctrl+J / Ctrl+K that move in the list,
+      -- and a page with fzf-lua's default Shift+Down / Shift+Up.
       fzf = {
         true,
         ['ctrl-f'] = 'forward-char',
         ['ctrl-b'] = 'backward-char',
         ['ctrl-o'] = 'toggle-preview',
+        ['alt-j'] = 'preview-half-page-down',
+        ['alt-k'] = 'preview-half-page-up',
       },
     },
     -- The details column shows what a key runs, which for Lua keys is only "function: 0x…"

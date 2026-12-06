@@ -57,6 +57,7 @@ Same regex as rg in both:
 
 F1                list this picker's keys
 Ctrl+O            hide / show the preview
+Alt+J  Alt+K      scroll preview down / up half a page
 Shift+Down/Up     scroll preview forward / back a page
 Ctrl+N Ctrl+P     next / previous result
 Ctrl+V Ctrl+S     open in vertical / horizontal split (Ctrl+T tab)
