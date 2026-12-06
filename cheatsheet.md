@@ -53,6 +53,14 @@ Same regex as rg in both:
 '\bold\b'                                      whole word
 -F                                             no regex, match the text as is
 
+## Neovim search and replace
+
+:%s/a/b/gc                 y / n, a (all the rest), l (this one, then stop), q
+:%s/a//gn                  count matches, replace nothing
+Flags                      g every match on line, c ask, i / I ignore / match case, e no error if none
+:cdo s/a/b/ge | update     quickfix: only the matched lines
+:cfdo %s/a/b/ge | update   quickfix: whole files, once per file
+
 ## Neovim picker (Space ff files, Space fg grep)
 
 F1                list this picker's keys
@@ -61,7 +69,7 @@ Alt+J  Alt+K      scroll preview down / up half a page
 Shift+Down/Up     scroll preview forward / back a page
 Ctrl+N Ctrl+P     next / previous result
 Ctrl+V Ctrl+S     open in vertical / horizontal split (Ctrl+T tab)
-Tab  Alt+A        mark one / all, Enter sends them to quickfix (]q [q, :cdo s/a/b/ | update)
+Tab  Alt+A        mark one / all, Enter sends them to quickfix (]q [q, replace: see above)
 Alt+H  Alt+I      files only: show hidden / gitignored
 text -- *.ts      grep only: limit to a glob (!*.test.ts excludes)
 Ctrl+G            grep only: switch to fuzzy filtering the results
