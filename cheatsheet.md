@@ -61,6 +61,16 @@ Flags                      g every match on line, c ask, i / I ignore / match ca
 :cdo s/a/b/ge | update     quickfix: only the matched lines
 :cfdo %s/a/b/ge | update   quickfix: whole files, once per file
 
+## Neovim :g (pick lines by pattern, run a command on each)
+
+:g/pat/                    list the matching lines, change nothing
+:g/pat/d   :v/pat/d        delete matching / non-matching lines
+:g/pat/m$                  move them to the end, keeping their order
+:g/pat/norm Iexport        type normal-mode keys on each (here: export and a space)
+:g/TODO/s/a/b/g            replace a with b, only on lines with TODO
+:g/^function \l/           \l lowercase, \u uppercase, \d digit, \w word char, \s space
+                           [a-z] matches capitals too with ignorecase: use \l or \C[a-z]
+
 ## Neovim picker (Space ff files, Space fg grep)
 
 F1                list this picker's keys
