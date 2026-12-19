@@ -28,6 +28,10 @@ vim.o.cursorline = true
 vim.o.scrolloff = 10
 vim.o.confirm = true
 vim.opt.listchars = { tab = '» ', trail = '·', nbsp = '␣' }
+vim.o.foldmethod = 'expr'
+vim.o.foldexpr = 'v:lua.vim.treesitter.foldexpr()'
+vim.o.foldlevelstart = 99 -- Open files with everything unfolded
+vim.o.foldtext = '' -- Show the folded line with normal highlighting
 
 require 'plugins'
 
