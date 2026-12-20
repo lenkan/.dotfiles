@@ -7,6 +7,37 @@
       "bindings": {
         "alt+r": "app:redraw"
       }
+    },
+    {
+      "context": "Scroll",
+      "bindings": {
+        "ctrl+k": "scroll:halfPageUp",
+        "ctrl+j": "scroll:halfPageDown",
+        "home": "scroll:top",
+        "alt+home": "scroll:top",
+        "ctrl+g": "scroll:bottom"
+      }
+    },
+    {
+      "context": "Task",
+      "bindings": {
+        "ctrl+x z": "task:background"
+      }
+    },
+    {
+      "context": "Chat",
+      "bindings": {
+        "ctrl+j": null,
+        "ctrl+g": null,
+        "shift+enter": "chat:newline",
+        "ctrl+x e": "chat:externalEditor",
+        "ctrl+x m": "chat:modelPicker",
+        "ctrl+x n": "command:clear",
+        "ctrl+x l": "command:resume",
+        "ctrl+x c": "command:compact",
+        "ctrl+x g": "command:rewind",
+        "ctrl+x y": "command:copy"
+      }
     }
   ]
 }
