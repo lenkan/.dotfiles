@@ -66,6 +66,17 @@ link_into "$config/opencode/agents" "$DIR"/opencode/agents/*
 link_into "$config/opencode/commands" "$DIR"/opencode/commands/*
 link_into "$config/opencode/skills" "$DIR"/opencode/skills/*
 
+# Skills shared by Claude Code and OpenCode. ~/.agents/skills is the cross-tool
+# location OpenCode reads.
+link_into "$HOME/.agents/skills" "$DIR"/skills/*
+
+# Only where Claude Code is installed; re-run this script after installing it.
+if command -v claude >/dev/null 2>&1; then
+	link_into "$HOME/.claude" "$DIR"/claude/*
+	# A real directory, since claude.ai syncs skills into its synced/ subdirectory
+	link_into "$HOME/.claude/skills" "$DIR"/skills/*
+fi
+
 # Each platform links its bin/ and may add a sync.sh for anything else
 for platform in "${platforms[@]}"; do
 	link_into "$HOME/.local/bin" "$DIR/$platform"/bin/*

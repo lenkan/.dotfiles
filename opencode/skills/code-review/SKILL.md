@@ -1,5 +1,5 @@
 ---
-name: Code Review
+name: code-review
 description: Find correctness bugs in a diff. Covers logic errors, broken edge cases, callers and contracts the change breaks, regressions of earlier fixes, and tests that don't really test the change. Reports findings ranked by severity and edits only with --fix. Use when asked to review changes, before committing, or before opening or merging a PR. For cleanup, complexity and style, use simplify instead.
 ---
 

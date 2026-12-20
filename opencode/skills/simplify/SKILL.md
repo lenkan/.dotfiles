@@ -1,5 +1,5 @@
 ---
-name: Simplify
+name: simplify
 description: Clean up a diff before it ships. Reverts unnecessary changes, removes needless complexity, reuses existing helpers and test utilities, and matches the conventions of neighbouring files (naming, structure, how tests and mocks are written). Applies the fixes. Use after implementing a change, before committing or opening a PR. Does not look for correctness bugs; use code-review for that.
 ---
 

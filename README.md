@@ -83,5 +83,5 @@ This also makes OpenCode ignore `CLAUDE.md`, so use `AGENTS.md` in projects. Cla
 
 ## Other
 
-- `scripts/sync.sh` — re-link dotfiles
+- `scripts/sync.sh` — re-link dotfiles. Claude Code's config in `~/.claude` is only linked when `claude` is installed, so re-run it after installing
 - `scripts/lint.sh` — shellcheck + shfmt
