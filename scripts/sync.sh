@@ -61,7 +61,7 @@ config="${XDG_CONFIG_HOME:-$HOME/.config}"
 link_into "$HOME/.local/bin" "$DIR"/bin/*
 # Ghostty reads ~/.config/ghostty on macOS too
 link_into "$config" "$DIR"/nvim "$DIR"/ghostty "$DIR"/direnv
-link_into "$config/opencode" "$DIR"/opencode/cli.json
+link_into "$config/opencode" "$DIR"/opencode/cli.json "$DIR"/opencode/opencode.jsonc "$DIR"/opencode/AGENTS.md
 link_into "$config/opencode/agents" "$DIR"/opencode/agents/*
 link_into "$config/opencode/commands" "$DIR"/opencode/commands/*
 link_into "$config/opencode/skills" "$DIR"/opencode/skills/*

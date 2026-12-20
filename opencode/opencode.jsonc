@@ -1,0 +1,17 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+
+  // Home defaults. Other machines override model and agents in an untracked ~/opencode.jsonc.
+  "model": "claude-agent/sonnet",
+  "agents": {
+    "build": { "model": "claude-agent/sonnet" },
+    "plan": { "model": "claude-agent/opus#high" },
+    // Without a model, subagents inherit the parent's, which is Opus when planning.
+    "general": { "model": "claude-agent/sonnet" },
+    "explore": { "model": "claude-agent/haiku" },
+    "reviewer": { "model": "claude-agent/sonnet#medium" }
+  },
+
+  // Share of the window kept free: 60% compacts a 432k window at about 173k.
+  "compaction": { "buffer": "60%" }
+}

@@ -23,13 +23,7 @@ Write the intent in one to three sentences of your own, from this conversation, 
 
 ## 2. Review
 
-To keep it cheap, the reviewer runs on Sonnet at medium thinking from the current provider:
-
-1. Call the models tool (Code Mode: `tools.opencode.models`). The first provider in `models({ limit: 1 })` is the current one.
-2. Take the first model from `models({ query: "sonnet", provider })` and pass `<id>#medium` as `model`.
-3. If there's no Sonnet, leave `model` out.
-
-Launch one `reviewer` and give it:
+Launch one `reviewer`. Its model is set in `opencode.jsonc`, so don't pass `model`. Give it:
 - the diff command
 - the untracked files
 - the revision to read files from, if any

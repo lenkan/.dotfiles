@@ -38,6 +38,7 @@ These optional files live outside the repo and override the shared config:
 - `~/.gitconfig.local`, e.g. a work `[user]`
 - `~/.bashrc.local`, for interactive shells only
 - `~/.nvim.local.lua`, runs after plugins are set up
+- `~/opencode.jsonc`, e.g. work models; only covers projects under `~`
 
 ## Neovim
 
@@ -51,6 +52,34 @@ vim.lsp.config('copilot', {
   settings = { ['github-enterprise'] = { uri = 'https://YOUR-ORG.ghe.com' } },
 })
 ```
+
+## OpenCode
+
+To save tokens, Sonnet does the everyday work, Opus only plans and Haiku only searches.
+
+The shared config gets these models from the `claude-agent` provider, so agents fail on machines without it. There, set the models in `~/opencode.jsonc` (IDs are listed under `/models`):
+
+```jsonc
+{
+  "model": "github-copilot/claude-sonnet-5.5",
+  "agents": {
+    "build": { "model": "github-copilot/claude-sonnet-5.5" },
+    "plan": { "model": "github-copilot/claude-opus-5.5#high" },
+    "general": { "model": "github-copilot/claude-sonnet-5.5" },
+    "explore": { "model": "github-copilot/claude-haiku-5.5" },
+    "reviewer": { "model": "github-copilot/claude-sonnet-5.5#medium" }
+  }
+}
+```
+
+OpenCode also loads Claude Code's skills. The ones synced from claude.ai add about 3,000 tokens to every request and are no use here. If Claude Code is installed, turn that off:
+
+```bash
+opencode service set env OPENCODE_DISABLE_CLAUDE_CODE 1
+opencode service restart
+```
+
+This also makes OpenCode ignore `CLAUDE.md`, so use `AGENTS.md` in projects. Claude Code reads it too when there's no `CLAUDE.md`.
 
 ## Other
 
